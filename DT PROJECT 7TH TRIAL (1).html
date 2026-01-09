@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Resume Builder</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: auto;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>Comprehensive Resume Builder</h1>
+    <form id="resumeForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" required>
+
+        <label for="profile">Profile Summary:</label>
+        <textarea id="profile" rows="4" required></textarea>
+
+        <label for="experience">Experience:</label>
+        <textarea id="experience" rows="4" required></textarea>
+
+        <label for="education">Education:</label>
+        <textarea id="education" rows="4" required></textarea>
+
+        <label for="skills">Skills:</label>
+        <textarea id="skills" rows="4" required></textarea>
+
+        <label for="projects">Projects:</label>
+        <textarea id="projects" rows="4" required></textarea>
+
+        <label for="certifications">Certifications:</label>
+        <textarea id="certifications" rows="4" required></textarea>
+
+        <label for="languages">Languages:</label>
+        <textarea id="languages" rows="4" required></textarea>
+
+        <label for="hobbies">Hobbies:</label>
+        <textarea id="hobbies" rows="4" required></textarea>
+
+        <label for="references">References:</label>
+        <textarea id="references" rows="4" required></textarea>
+
+        <button type="button" onclick="generatePDF()">Download Resume</button>
+    </form>
+
+    <script>
+        async function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Collecting data from the form
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const profile = document.getElementById("profile").value;
+            const experience = document.getElementById("experience").value;
+            const education = document.getElementById("education").value;
+            const skills = document.getElementById("skills").value;
+            const projects = document.getElementById("projects").value;
+            const certifications = document.getElementById("certifications").value;
+            const languages = document.getElementById("languages").value;
+            const hobbies = document.getElementById("hobbies").value;
+            const references = document.getElementById("references").value;
+
+            // Setting up colors
+            const leftColumnColor = "#f0f8ff";
+            const rightColumnColor = "#e6ffe6";
+
+            // Adding name and contact info
+            doc.setFontSize(22);
+            doc.setTextColor("#333");
+            doc.text(name, 20, 30);
+            doc.setFontSize(12);
+            doc.text(`Email: ${email}`, 20, 40);
+            doc.text(`Phone: ${phone}`, 20, 50);
+
+            // Adding two-column layout
+            doc.setFillColor(leftColumnColor);
+            doc.rect(10, 60, 95, 250, "F");
+            doc.setFillColor(rightColumnColor);
+            doc.rect(105, 60, 95, 250, "F");
+
+            // Adding content to the left column
+            doc.setTextColor("#333");
+            doc.setFontSize(16);
+            doc.text('Profile Summary', 15, 75);
+            doc.setFontSize(12);
+            doc.text(profile, 15, 85);
+
+            doc.setFontSize(16);
+            doc.text('Experience', 15, 115);
+            doc.setFontSize(12);
+            doc.text(experience, 15, 125);
+
+            doc.setFontSize(16);
+            doc.text('Certifications', 15, 175);
+            doc.setFontSize(12);
+            doc.text(certifications, 15, 185);
+
+            // Adding content to the right column
+            doc.setTextColor("#333");
+            doc.setFontSize(16);
+            doc.text('Education', 110, 75);
+            doc.setFontSize(12);
+            doc.text(education, 110, 85);
+
+            doc.setFontSize(16);
+            doc.text('Skills', 110, 115);
+            doc.setFontSize(12);
+            doc.text(skills, 110, 125);
+
+            doc.setFontSize(16);
+            doc.text('Projects', 110, 155);
+            doc.setFontSize(12);
+            doc.text(projects, 110, 165);
+
+            doc.setFontSize(16);
+            doc.text('Languages', 110, 195);
+            doc.setFontSize(12);
+            doc.text(languages, 110, 205);
+
+            doc.setFontSize(16);
+            doc.text('Hobbies', 110, 235);
+            doc.setFontSize(12);
+            doc.text(hobbies, 110, 245);
+
+            doc.setFontSize(16);
+            doc.text('References', 110, 275);
+            doc.setFontSize(12);
+            doc.text(references, 110, 285);
+
+            // Footer
+            doc.setFont("times", "italic");
+            doc.setFontSize(10);
+            doc.text("Generated with love from Resume Builder", 20, 370);
+
+            // Save the PDF
+            doc.save(`${name}_Resume.pdf`);
+        }
+    </script>
+</body>
+</html>
